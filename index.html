@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merkiumagdy – Sklep</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#19191f}
+.logo{font-size:25px;font-weight:bold;color:#d9a7ff}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:85px 20px;background:linear-gradient(135deg,#30203f,#15151d)}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero p{color:#ccc}
+button{background:#bd83e8;border:0;border-radius:8px;padding:12px 20px;font-weight:bold;cursor:pointer}
+main{padding:35px 7%}
+h2{margin-bottom:25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.product{background:#202027;padding:20px;border-radius:14px}
+.product .photo{height:150px;background:#30283a;border-radius:10px;display:grid;place-items:center;font-size:45px}
+.product h3{margin-bottom:8px}
+.price{color:#d9a7ff;font-size:20px;font-weight:bold}
+footer{text-align:center;padding:30px;color:#aaa;background:#19191f;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MERKIUMAGDY</div>
+<nav><a href="#produkty">Produkty</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+<section class="hero">
+<h1>Witamy w Merkiumagdy</h1>
+<p>Znajdź coś dla siebie!</p>
+<a href="#produkty"><button>Zobacz produkty</button></a>
+</section>
+<main id="produkty">
+<h2>Nasze produkty</h2>
+<div class="products">
+<div class="product"><div class="photo">🛍️</div><h3>Produkt 1</h3><p>Opis produktu</p><p class="price">49,99 zł</p><button onclick="alert('Skontaktuj się ze sklepem, aby zamówić produkt.')">Zamów</button></div>
+<div class="product"><div class="photo">🎁</div><h3>Produkt 2</h3><p>Opis produktu</p><p class="price">69,99 zł</p><button onclick="alert('Skontaktuj się ze sklepem, aby zamówić produkt.')">Zamów</button></div>
+<div class="product"><div class="photo">✨</div><h3>Produkt 3</h3><p>Opis produktu</p><p class="price">89,99 zł</p><button onclick="alert('Skontaktuj się ze sklepem, aby zamówić produkt.')">Zamów</button></div>
+</div>
+</main>
+<footer id="kontakt">Merkiumagdy © 2026 | Kontakt: uzupełnij swój e-mail</footer>
+</body>
+</html>
