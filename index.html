@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merkiumagdy – Sklep</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#101014;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#19191f;
+ border-bottom:1px solid #333;
+}
+
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#d9a7ff;
+}
+
+.cart{
+ background:#292929;
+ padding:12px 18px;
+ border-radius:10px;
+}
+
+.hero{
+ text-align:center;
+ padding:70px 20px;
+ background:linear-gradient(135deg,#30203f,#15151d);
+}
+
+.hero h1{font-size:40px}
+.hero p{color:#ccc}
+
+main{
+ max-width:1100px;
+ margin:40px auto;
+ padding:20px;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:25px;
+}
+
+.product{
+ background:#202027;
+ padding:22px;
+ border-radius:16px;
+}
+
+.photo{
+ height:220px;
+ background:#30283a;
+ border-radius:12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:65px;
+}
+
+.description{
+ color:#aaa;
+ line-height:1.5;
+}
+
+.price{
+ color:#d9a7ff;
+ font-size:25px;
+ font-weight:bold;
+ margin:18px 0;
+}
+
+.flavors{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:18px 0;
+}
+
+.flavor{
+ background:#292929;
+ color:white;
+ border:1px solid #444;
+ padding:11px 13px;
+ border-radius:9px;
+ cursor:pointer;
+}
+
+.flavor.selected{
+ background:#d9a7ff;
+ color:#111;
+ border-color:#d9a7ff;
+}
+
+.add{
+ width:100%;
+ background:#bd83e8;
+ color:#111;
+ border:0;
+ padding:15px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.add:hover{background:#d9a7ff}
+
+.cartbox{
+ margin-top:40px;
+ background:#202027;
+ padding:25px;
+ border-radius:16px;
+}
+
+.cartitem{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:13px 0;
+ border-bottom:1px solid #444;
+}
+
+.remove{
+ background:none;
+ color:#ff7777;
+ border:0;
+ cursor:pointer;
+}
+
+.total{
+ font-size:23px;
+ font-weight:bold;
+ color:#d9a7ff;
+ margin-top:20px;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ background:#19191f;
+ color:#aaa;
+ margin-top:40px;
+}
+
+@media(max-width:600px){
+ header{padding:18px}
+ .logo{font-size:20px}
+ .hero h1{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">MERKIUMAGDY</div>
+ <div class="cart">
+  🛒 Koszyk: <span id="count">0</span>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>Witamy w Merkiumagdy</h1>
+ <p>Znajdź coś dla siebie!</p>
+</section>
+
+<main>
+
+<h2>Nasze produkty</h2>
+
+<div class="products">
+
+<!-- CUKIEREK 1 -->
+
+<div class="product">
+
+ <div class="photo">🍇</div>
+
+ <h2>Cukierek 1</h2>
+
+ <p class="description">
+ Wybierz swój ulubiony smak.
+ </p>
+
+ <div class="price">35,00 zł</div>
+
+ <h3>Wybierz smak:</h3>
+
+ <div class="flavors" id="flavors1"></div>
+
+ <button class="add" onclick="addToCart(1)">
+ Dodaj do koszyka
+ </button>
+
+</div>
+
+<!-- CUKIEREK 2 -->
+
+<div class="product">
+
+ <div class="photo">🍓</div>
+
+ <h2>Cukierek 2</h2>
+
+ <p class="description">
+ Wybierz swój ulubiony smak.
+ </p>
+
+ <div class="price">50,00 zł</div>
+
+ <h3>Wybierz smak:</h3>
+
+ <div class="flavors" id="flavors2"></div>
+
+ <button class="add" onclick="addToCart(2)">
+ Dodaj do koszyka
+ </button>
+
+</div>
+
+</div>
+
+<!-- KOSZYK -->
+
+<section class="cartbox">
+
+ <h2>🛒 Twój koszyk</h2>
+
+ <div id="items">Koszyk jest pusty.</div>
+
+ <div class="total">
+ Razem: <span id="total">0,00 zł</span>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ MERKIUMAGDY © 2026
+</footer>
+
+<script>
+
+const products = {
+ 1:{
+  name:"Cukierek 1",
+  price:35,
+  flavors:[
+   "Frozen Grape",
+   "Grappe Berry",
+   "Grape Raspberry",
+   "Mixed Berries",
+   "Prime Strawberry",
+   "Red Raspberry Strawberry",
+   "Lemon Mohito",
+   "Forest Berries",
+   "Strawmelon Ice",
+   "Dragon Fruit",
+   "Cherry Peach Lemonade",
+   "Crazy Bluberry"
+  ]
+ },
+
+ 2:{
+  name:"Cukierek 2",
+  price:50,
+  flavors:[
+   "Grape Ice",
+   "Sour Mojito",
+   "Strawberry Raspberry",
+   "Frozen Berries",
+   "Lemon Lime",
+   "Grape Lemon",
+   "Pink Lemonade",
+   "Cherry Lemon",
+   "Crazy Bluberry"
+  ]
+ }
+};
+
+let selected={
+ 1:"",
+ 2:""
+};
+
+let cart=[];
+
+function createFlavors(id){
+
+ const box=document.getElementById("flavors"+id);
+
+ products[id].flavors.forEach(flavor=>{
+
+  const button=document.createElement("button");
+
+  button.className="flavor";
+  button.textContent=flavor;
+
+  button.onclick=()=>{
+
+   selected[id]=flavor;
+
+   box.querySelectorAll(".flavor").forEach(b=>{
+    b.classList.remove("selected");
+   });
+
+   button.classList.add("selected");
+
+  };
+
+  box.appendChild(button);
+
+ });
+
+}
+
+createFlavors(1);
+createFlavors(2);
+
+function addToCart(id){
+
+ if(!selected[id]){
+  alert("Najpierw wybierz smak!");
+  return;
+ }
+
+ cart.push({
+  name:products[id].name,
+  flavor:selected[id],
+  price:products[id].price
+ });
+
+ renderCart();
+
+}
+
+function removeItem(index){
+
+ cart.splice(index,1);
+ renderCart();
+
+}
+
+function renderCart(){
+
+ const items=document.getElementById("items");
+ const count=document.getElementById("count");
+ const total=document.getElementById("total");
+
+ count.textContent=cart.length;
+
+ if(cart.length===0){
+
+  items.textContent="Koszyk jest pusty.";
+
+ }else{
+
+  items.innerHTML="";
+
+  cart.forEach((item,index)=>{
+
+   const row=document.createElement("div");
+   row.className="cartitem";
+
+   const name=document.createElement("span");
+
+   name.textContent=
+    item.name+" – "+item.flavor+" – "+
+    item.price.toFixed(2).replace(".",",")+" zł";
+
+   const remove=document.createElement("button");
+
+   remove.className="remove";
+   remove.textContent="Usuń";
+   remove.onclick=()=>removeItem(index);
+
+   row.append(name,remove);
+   items.appendChild(row);
+
+  });
+
+ }
+
+ const sum=cart.reduce((total,item)=>{
+  return total+item.price;
+ },0);
+
+ total.textContent=
+  sum.toFixed(2).replace(".",",")+" zł";
+
+}
+
+</script>
+
+</body>
+</html>
